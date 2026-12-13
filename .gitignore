@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/README.md
+!data/processed/.gitkeep
+!data/processed/annual_count.png
+!data/processed/magnitude_distribution.png
+!data/processed/depth_distribution.png
+!data/processed/magnitude_depth_scatter.png
+!data/processed/monthly_distribution.png
+# Academic deliverables contain student-identifying information; keep private.
+/paper/
+/slides/
+# Local presentation build artifacts include machine-specific paths and previews.
+/.codex-pptx-build/
+/.codex-finalizer/
+/.codex-pages-preview/
+# Never commit local credentials.
+.env
+.env.*
+!.env.example
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
