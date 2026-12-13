@@ -5,6 +5,9 @@ data/raw/*
 data/processed/*
 !data/processed/README.md
 !data/processed/.gitkeep
+!data/processed/summary.json
+!data/processed/web_catalog/
+!data/processed/web_catalog/*.json
 !data/processed/annual_count.png
 !data/processed/magnitude_distribution.png
 !data/processed/depth_distribution.png

@@ -1,6 +1,8 @@
 name: Deploy static site to GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -44,6 +46,31 @@ jobs:
             test -s "${source}"
             cp "${source}" "_site/data/processed/${chart}"
           done
+
+          # These files are produced from the checked CWA XML/CSV by
+          # scripts/build_catalog.py and scripts/build_web_catalog.py.
+          test -s data/processed/summary.json
+          test -s data/processed/web_catalog/manifest.json
+          cp data/processed/summary.json _site/data/processed/summary.json
+          mkdir -p _site/data/processed/web_catalog
+          cp data/processed/web_catalog/manifest.json _site/data/processed/web_catalog/manifest.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path('data/processed/web_catalog/manifest.json').read_text(encoding='utf-8'))
+          for shard in manifest['shards']:
+              source = Path('data/processed/web_catalog') / shard['file']
+              if not source.is_file() or source.stat().st_size == 0:
+                  raise SystemExit(f'Missing catalog shard: {source}')
+              records = json.loads(source.read_text(encoding='utf-8'))
+              if len(records) != shard['record_count']:
+                  raise SystemExit(f'Catalog shard count mismatch: {source}')
+              (Path('_site/data/processed/web_catalog') / source.name).write_bytes(source.read_bytes())
+          summary = json.loads(Path('data/processed/summary.json').read_text(encoding='utf-8'))
+          if summary['record_count'] != manifest['record_count']:
+              raise SystemExit('Summary and web catalog manifest counts differ')
+          print(f"Validated {manifest['record_count']:,} records across {len(manifest['shards'])} catalog shards")
+          PY
 
           cat > _site/index.html <<'HTML'
           <!doctype html>

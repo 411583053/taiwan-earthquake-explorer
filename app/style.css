@@ -19,3 +19,38 @@ main{margin-top:-40px}
   h1{font-size:clamp(1.85rem,8.8vw,2.25rem);line-height:1.32;letter-spacing:.005em;margin:.35rem 0 .85rem}
   main{margin-top:-38px}
 }
+/* 互動資料探索：沿用既有色系與卡片語彙。 */
+.explorer-section{padding:72px 0 0}
+.filter-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;background:#fff;border:1px solid #d9e4e6;border-radius:14px;padding:20px;box-shadow:0 5px 18px #153e4b0b}
+.filter-panel fieldset{min-width:0;margin:0;border:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.filter-panel legend{grid-column:1/-1;font-weight:750;color:#183d4d;margin-bottom:8px}
+.filter-panel label,.search-label,.pagination label{display:grid;gap:5px;color:#57707d;font-size:.86rem}
+.filter-panel input,.search-label input,.pagination select{width:100%;min-height:42px;border:1px solid #b8cbd0;border-radius:8px;background:#fff;color:#122f40;padding:8px 10px;font:inherit;font-variant-numeric:tabular-nums}
+.filter-panel input:focus-visible,.search-label input:focus-visible,.pagination select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #68bbc2;outline-offset:2px}
+.filter-actions{grid-column:1/-1;display:flex;gap:10px;align-items:center;padding-top:3px}
+button{min-height:42px;border:1px solid transparent;border-radius:8px;padding:8px 15px;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.48}
+.button-primary{background:#126c78;color:#fff}.button-primary:hover:not(:disabled){background:#0b5864}
+.button-secondary{background:#edf4f4;border-color:#d0dfe1;color:#174455}.button-secondary:hover:not(:disabled){background:#e0eeee}
+.inline-status{min-height:1.7em;margin:8px 2px;color:#a13d31;font-weight:650}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0 20px}
+.stat-card{min-width:0;background:#edf4f4;border:1px solid #d9e4e6;border-radius:12px;padding:15px 17px;display:grid;gap:5px}
+.stat-card span{color:#57707d;font-size:.85rem}.stat-card strong{font-size:clamp(1.3rem,2.6vw,2rem);line-height:1.2;color:#10384b;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.interactive-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.interactive-chart{min-width:0;margin:0;background:#fff;border:1px solid #d9e4e6;border-radius:12px;padding:16px 16px 10px;box-shadow:0 5px 18px #153e4b0b}
+.interactive-chart:last-child{grid-column:1/-1}
+.interactive-chart figcaption h3,.table-heading h3{margin:0 0 3px;font-size:1.02rem}.interactive-chart figcaption p,.table-heading p{margin:0 0 8px;color:#57707d;font-size:.86rem}
+.svg-chart{overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-color:#9db9bf #edf4f4}
+.svg-chart svg{display:block;width:100%;min-width:540px;height:auto;font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif}
+.chart-grid-line{stroke:#d7e3e6;stroke-width:1}.chart-axis-line{stroke:#56717d;stroke-width:1.3}.chart-tick,.chart-category{fill:#47616d;font-size:15px}.chart-axis-title{fill:#173f50;font-size:17px;font-weight:700}.chart-bar{fill:#168aad}.chart-bar:hover{fill:#e09f3e}
+.chart-empty{min-height:100px;display:grid;place-items:center;color:#6b7e86}
+.table-section{margin-top:22px;background:#fff;border:1px solid #d9e4e6;border-radius:14px;padding:18px;box-shadow:0 5px 18px #153e4b0b}
+.table-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:12px}.search-label{width:min(100%,340px)}
+.table-scroll{width:100%;overflow:auto;overscroll-behavior-inline:contain;border:1px solid #d9e4e6;border-radius:8px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{padding:10px 12px;text-align:right;border-bottom:1px solid #e4ecee}th:first-child,td:first-child{text-align:left}thead{background:#edf4f4;color:#173f50}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f6fafa}.empty-row{text-align:center!important;color:#687e87;padding:22px}
+.pagination{display:flex;align-items:end;justify-content:space-between;gap:12px;padding-top:14px}.pagination label{grid-template-columns:auto auto;align-items:center}.pagination select{min-height:38px;padding:5px 8px}.pagination>div{display:flex;gap:7px}.pagination button{min-height:38px;padding:6px 12px}.pagination span{color:#57707d;font-size:.9rem;text-align:center}
+.chart-image-scroll{width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-color:#9db9bf #edf4f4}
+.chart-image-scroll img{width:100%;height:auto;min-width:0;max-width:100%;aspect-ratio:auto!important}
+.chart-wide .chart-image-scroll{max-width:1000px;margin-inline:auto}
+@media(max-width:760px){.explorer-section{padding-top:54px}.filter-panel{grid-template-columns:1fr;padding:16px;gap:15px}.filter-panel fieldset{max-width:100%}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat-card{padding:12px}.interactive-chart-grid{grid-template-columns:1fr;gap:12px}.interactive-chart:last-child{grid-column:auto}.svg-chart svg{min-width:620px}.table-section{padding:13px}.table-heading{align-items:stretch;flex-direction:column;gap:8px}.search-label{width:100%}.pagination{align-items:stretch;flex-wrap:wrap}.pagination span{order:3;width:100%;text-align:left}.pagination>div{margin-left:auto}.chart-image-scroll img{min-width:450px;max-width:none}.chart-card{overflow:hidden}}
+@media(max-width:380px){.stat-grid{grid-template-columns:1fr 1fr}.pagination button{padding:6px 8px;font-size:.88rem}}
